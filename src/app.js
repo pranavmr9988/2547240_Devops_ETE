@@ -118,6 +118,7 @@ function createApp(store) {
 function page(cfg, c) {
   const total = c.cats + c.dogs;
   const pct = (n) => (total ? Math.round((n / total) * 100) : 50);
+  const leader = c.cats === c.dogs ? "It's a tie!" : `${c.cats > c.dogs ? 'Cats' : 'Dogs'} are winning!`;
   return `<!doctype html>
 <html><head><meta charset="utf-8"><title>${cfg.title}</title>
 <style>
@@ -130,11 +131,13 @@ function page(cfg, c) {
   .card{background:#fff;border-radius:14px;padding:28px 40px;box-shadow:0 2px 8px rgba(0,0,0,.08);width:220px}
   .emoji{font-size:72px}.count{font-size:34px;font-weight:700;margin:8px 0}
   button{background:${cfg.theme};color:#fff;border:0;border-radius:8px;padding:10px 26px;font-size:16px;cursor:pointer}
+  .leader{margin:0 0 24px;font-size:24px}
   .meta{margin-top:30px;color:#6b7280;font-size:14px;line-height:1.7}
 </style></head>
 <body>
 <header><h1>${cfg.title}</h1><div><span class="badge">v${cfg.version}</span><span class="badge">${cfg.environment}</span></div></header>
 <main>
+  <h2 class="leader">${leader}</h2>
   <div class="cards">
     <form class="card" method="post" action="/vote/cats"><div class="emoji">🐱</div><div class="count">${c.cats}</div><div>${pct(c.cats)}%</div><br><button>Vote Cats</button></form>
     <form class="card" method="post" action="/vote/dogs"><div class="emoji">🐶</div><div class="count">${c.dogs}</div><div>${pct(c.dogs)}%</div><br><button>Vote Dogs</button></form>

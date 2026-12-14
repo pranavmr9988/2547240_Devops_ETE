@@ -46,3 +46,8 @@ test('metrics endpoint exposes prometheus metrics', async () => {
   assert.match(body, /http_requests_total/);
   assert.match(body, /catsdogs_votes_total/);
 });
+
+test('home page shows who is leading', async () => {
+  const html = await (await fetch(`${base}/`)).text();
+  assert.match(html, /Dogs are winning!/);
+});
